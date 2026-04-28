@@ -1,4 +1,4 @@
-http://localhost/php/calendar-app/wordpress/wp-admin/install.phphttp://localhost/php/calendar-app/wordpress/wp-admin/install.phphttp://localhost/php/calendar-app/wordpress/wp-admin/install.php<?php
+<?php
 /**
  * Front to the WordPress application. This file doesn't do anything, but loads
  * wp-blog-header.php which does and tells WordPress to load the theme.
