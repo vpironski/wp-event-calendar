@@ -5,4 +5,31 @@ Description: Child theme for the Event Calendar app
 Version: 1.0
 */
 
-/* Custom styles go here */
+.cal-category-filter {
+    margin: 16px 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.cal-category-filter label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    white-space: nowrap;
+}
+
+.cal-category-filter select {
+    padding: 8px 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background: #fff;
+    cursor: pointer;
+    min-width: 180px;
+}
+
+.cal-category-filter select:focus {
+    outline: 2px solid #0073aa;
+    border-color: #0073aa;
+}
