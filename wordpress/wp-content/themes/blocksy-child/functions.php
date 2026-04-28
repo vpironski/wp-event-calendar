@@ -3,8 +3,8 @@ add_action('wp_enqueue_scripts', function() {
     wp_enqueue_style('parent-style', get_template_directory_uri() . '/style.css');
 });
 
-// Category filter dropdown — injected after the V2 view header (works on all views and AJAX updates)
-add_action('tribe_template_after_include:the-events-calendar/v2/components/header', 'cal_render_category_filter', 10, 3);
+// Category filter dropdown — injected after the events bar (search + view tabs)
+add_action('tribe_template_after_include:events/v2/components/events-bar', 'cal_render_category_filter', 10, 3);
 
 function cal_render_category_filter() {
     $categories = get_terms(['taxonomy' => 'tribe_events_cat', 'hide_empty' => true]);
