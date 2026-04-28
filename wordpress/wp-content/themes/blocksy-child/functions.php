@@ -1,16 +1,23 @@
 <?php
 add_action('wp_enqueue_scripts', function() {
     wp_enqueue_style('parent-style', get_template_directory_uri() . '/style.css');
+    wp_enqueue_style('child-style', get_stylesheet_directory_uri() . '/style.css', ['parent-style']);
 });
 
-// Category filter dropdown — injected after the top-bar nav (< > Today | Upcoming)
-add_action('tribe_template_after_include:events/v2/list/top-bar/nav', 'cal_render_category_filter', 10, 3);
-add_action('tribe_template_after_include:events/v2/month/top-bar/nav', 'cal_render_category_filter', 10, 3);
-add_action('tribe_template_after_include:events/v2/day/top-bar/nav', 'cal_render_category_filter', 10, 3);
+// Open flex wrapper BEFORE the top-bar renders
+foreach (['list', 'month', 'day'] as $view) {
+    add_action("tribe_template_before_include:events/v2/{$view}/top-bar", function() {
+        echo '<div class="cal-topbar-wrapper">';
+    }, 10, 3);
+
+    // Close wrapper and inject dropdown AFTER the top-bar renders
+    add_action("tribe_template_after_include:events/v2/{$view}/top-bar", 'cal_render_category_filter', 10, 3);
+}
 
 function cal_render_category_filter() {
     $categories = get_terms(['taxonomy' => 'tribe_events_cat', 'hide_empty' => true]);
     if ( empty( $categories ) || is_wp_error( $categories ) ) {
+        echo '</div>'; // close wrapper even if no categories
         return;
     }
 
@@ -36,6 +43,7 @@ function cal_render_category_filter() {
 
     echo '</select>';
     echo '</div>';
+    echo '</div>'; // close cal-topbar-wrapper
 
     echo '<script>
     function calFilterCategory(sel) {
