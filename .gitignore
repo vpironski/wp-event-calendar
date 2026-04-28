@@ -1,0 +1,20 @@
+# WordPress credentials — never commit real config
+wordpress/wp-config.php
+
+# WordPress uploads and generated files
+wordpress/wp-content/uploads/
+wordpress/wp-content/cache/
+wordpress/wp-content/upgrade/
+wordpress/wp-content/backup-db/
+wordpress/wp-content/advanced-cache.php
+wordpress/wp-content/wp-cache-config.php
+
+# WordPress core — tracked separately on initial commit only
+# Uncomment below to ignore core going forward:
+# wordpress/wp-admin/
+# wordpress/wp-includes/
+
+# OS and IDE
+.DS_Store
+.idea/
+*.log
