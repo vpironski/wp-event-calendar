@@ -5,28 +5,39 @@ Description: Child theme for the Event Calendar app
 Version: 1.0
 */
 
+/* Make the top-bar a flex row so nav stays left and dropdown goes right */
+.tribe-events-header__top-bar,
+.tribe-events-l-container .tribe-events-header__top-bar {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    gap: 12px;
+}
+
 .cal-category-filter {
-    margin: 16px 0 24px;
     display: flex;
     align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    flex-shrink: 0;
 }
 
 .cal-category-filter label {
     font-weight: 600;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     white-space: nowrap;
+    color: inherit;
 }
 
 .cal-category-filter select {
-    padding: 8px 14px;
+    padding: 6px 12px;
     border: 1px solid #ccc;
     border-radius: 6px;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     background: #fff;
     cursor: pointer;
-    min-width: 180px;
+    min-width: 160px;
 }
 
 .cal-category-filter select:focus {
